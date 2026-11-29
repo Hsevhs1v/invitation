@@ -56,7 +56,7 @@ body[data-ui=invite] #sk{display:none}
 #inv h2{font-family:'Cormorant Garamond',serif;font-weight:300;font-style:italic;font-size:clamp(30px,5vw,54px)}
 #inv .nm{font-style:normal}
 .auto{width:120px;height:1px;background:#e8c98733;margin-top:-4px}.auto i{display:block;height:100%;width:0;background:var(--g)}
-#rev.on .auto i{width:100%;transition:width 5s linear 1.9s}
+#rev.on .auto i{width:100%;transition:width 3s linear 1.9s}
 </style></head><body data-ui="intro">
 <canvas id="c" aria-hidden="true"></canvas>
 <div class="ov" id="intro">
@@ -230,7 +230,7 @@ function frame(ms){
  if(ui==='intro'){if(!introAt)introAt=T;else if(T-introAt>3.8)start()}   /* 0.8s settle + 3s countdown */
  $('#hint').style.opacity=ui==='anim'&&AC&&AC.state!=='running'&&!mute?.8:0;
  $('#rev').classList.toggle('on',ui==='anim'&&t>19.4);
- if(ui==='anim'&&t>19.4){if(!revAt)revAt=T;else if(T-revAt>6.9)inv()}   /* button fully shown ~1.9s after reveal + 5s */
+ if(ui==='anim'&&t>19.4){if(!revAt)revAt=T;else if(T-revAt>4.9)inv()}   /* button fully shown ~1.9s after reveal + 5s */
 }
 
 /* ---- audio: original synthesized piano + strings (no files needed) ---- */
