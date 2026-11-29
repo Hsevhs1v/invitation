@@ -6,7 +6,7 @@
 <meta property="og:title" content="The Butterfly Effect"><meta property="og:description" content="One little moment. An infinite kind of love.">
 <meta name="theme-color" content="#07060a">
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,500;1,300;1,500&family=DM+Sans:wght@300;400&family=IBM+Plex+Mono:wght@300&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,500;1,300;1,500&family=DM+Sans:wght@300;400&family=IBM+Plex+Mono:wght@300&family=Tiro+Devanagari+Sanskrit&display=swap" rel="stylesheet">
 <style>
 :root{--g:#e8c987;--ink:#07060a;--m:#a99a7c}
 *{box-sizing:border-box;margin:0}
@@ -41,11 +41,14 @@ body[data-ui=invite] #sk{display:none}
 #inv{position:fixed;inset:0;overflow-y:auto;opacity:0;visibility:hidden;transition:opacity 1.4s;z-index:3;text-align:center}
 #inv.on{opacity:1;visibility:visible}
 #inv section{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:14px;padding:7vh 24px}
-#inv section:first-child{padding-top:44vh}
+#inv section:first-child{padding-top:46vh}
+.sh{font-family:'Tiro Devanagari Sanskrit','Noto Serif Devanagari',serif;font-size:clamp(18px,3.3vw,28px);line-height:1.75;color:#f0dba8;text-shadow:0 0 22px rgba(232,201,135,.25);margin-bottom:22px}
 #inv section+section{background:linear-gradient(rgba(7,6,10,0),rgba(7,6,10,.85) 25%)}
 #inv section:last-child{padding-bottom:14vh}
 #inv h2{font-family:'Cormorant Garamond',serif;font-weight:300;font-style:italic;font-size:clamp(30px,5vw,54px)}
 #inv .nm{font-style:normal}
+.auto{width:120px;height:1px;background:#e8c98733;margin-top:-4px}.auto i{display:block;height:100%;width:0;background:var(--g)}
+#rev.on .auto i{width:100%;transition:width 10s linear 1.9s}
 </style></head><body data-ui="intro">
 <canvas id="c" aria-hidden="true"></canvas>
 <div class="ov" id="intro">
@@ -60,9 +63,10 @@ body[data-ui=invite] #sk{display:none}
  <p class="sm">And we’d love for you to be part of our celebration.</p>
  <p class="mono" id="dt"></p>
  <button class="btn" id="go">EXPLORE THE INVITATION →</button>
+ <div class="auto"><i></i></div>
 </div>
 <div id="inv">
- <section><p class="mono">THE BEGINNING OF FOREVER</p><h2>Two paths. One journey.</h2><p class="sm">A LITTLE MOMENT THAT CHANGED EVERYTHING.</p></section>
+ <section><p class="sh" lang="sa">वक्रतुण्ड महाकाय सूर्यकोटि समप्रभ<br>निर्विघ्नं कुरु मे देव सर्वकार्येषु सर्वदा</p><p class="mono">THE BEGINNING OF FOREVER</p><h2>Two paths. One journey.</h2><p class="sm">A LITTLE MOMENT THAT CHANGED EVERYTHING.</p></section>
  <section><p class="mono">WITH LOVE AND THE BLESSINGS OF OUR FAMILIES</p><h1 class="nm"><span class="na"></span><i>&amp;</i><span class="nb"></span></h1><h2>invite you to celebrate their engagement</h2><p class="big it" id="dt2"></p><p class="mono" id="tm"></p></section>
  <section><p class="mono">THE VENUE</p><h2 id="vn"></h2><p class="sm" id="ad"></p><a class="btn" id="mp" target="_blank" rel="noopener">GET DIRECTIONS ↗</a></section>
  <section><h2>We would love to have you with us.</h2><button class="btn" id="rp" style="margin-top:14px">↺ REPLAY THE BUTTERFLY EFFECT</button><p class="sm" style="font-size:11px;opacity:.5;margin-top:22px">Piano: Salamander Grand Piano by Alexander Holm (CC BY 3.0) · Music: Satie, Gymnopédie No. 1</p></section>
@@ -74,7 +78,7 @@ window.SD={"36": "SUQzBAAAAAAtflRTU0UAAAAwAAAATEFNRSAzMmJpdHMgdmVyc2lvbiAzLjk5Lj
 (()=>{
 /* ---- EDIT ME ---- */
 const CFG={a:'VISHVESH',b:'SHIVANI',date:'Saturday, 19 December 2026',time:'11:30 AM ONWARDS',venue:'Kalash Utsav Mangal Karyalay',addr:'Babhalgaon Rd, near Castle Black Restaurant, Latur, Maharashtra',maps:'https://www.google.com/maps/search/?api=1&query=Kalash+Utsav+Mangal+Karyalay+Babhalgaon+Rd+Latur+Maharashtra'};
-const $=s=>document.querySelector(s),$$=s=>document.querySelectorAll(s);
+const $=s=>document.querySelector(s),$$=s=>document.querySelectorAll(s),INV=$('#inv');
 $$('#na,.na').forEach(e=>e.textContent=CFG.a);$$('#nb,.nb').forEach(e=>e.textContent=CFG.b);
 $('#dt').textContent=CFG.date.toUpperCase();$('#dt2').textContent=CFG.date;$('#tm').textContent=CFG.time.toUpperCase();
 $('#vn').textContent=CFG.venue;$('#ad').textContent=CFG.addr;$('#mp').href=CFG.maps;
@@ -82,7 +86,7 @@ $('#vn').textContent=CFG.venue;$('#ad').textContent=CFG.addr;$('#mp').href=CFG.m
 const cv=$('#c'),cx=cv.getContext('2d'),PI=Math.PI,T2=PI*2;
 const cl=(v,a=0,b=1)=>v<a?a:v>b?b:v,sm=v=>(v=cl(v))*v*(3-2*v),mix=(a,b,k)=>a+(b-a)*k;
 const rng=a=>()=>{a|=0;a=a+0x6D2B79F5|0;let t=Math.imul(a^a>>>15,1|a);t=t+Math.imul(t^t>>>7,61|t)^t;return((t^t>>>14)>>>0)/4294967296};
-let W,H,D,S,SX,CY,P=[],NO=[],E=[],SK=[],mx=-1e3,my=-1e3,ui='intro',t0=0,last=0,capI=-2,ct,chI='',mute=0,AC,MG,PB,SP,SOFF=0,SM={},hov=0,acc=0;
+let W,H,D,S,SX,CY,P=[],NO=[],E=[],SK=[],mx=-1e3,my=-1e3,ui='intro',t0=0,last=0,capI=-2,ct,chI='',mute=0,AC,MG,PB,SP,SOFF=0,SM={},GT=0,revAt=0,hov=0,acc=0;
 try{mute=+sessionStorage.getItem('mu')||0}catch(e){}
 
 /* glow sprites */
@@ -98,6 +102,7 @@ const hzs=c=>{const N=Math.min(1100,Math.round(S*D)),M=Math.round(N*.9),k=docume
   for(let j=0;j<M;j++){const dy=(j-M/2+.5)/(M/2),dy2=dy*dy;for(let i=0;i<N;i++){const dx=(i-N/2+.5)/(N/2),q=dx*dx+dy2,I=q>=1?0:Math.exp(-3.4*q)*(1-q*q)*.16,o=(j*N+i)*4;
    d[o]=I*r+Math.random()+Math.random()-1;d[o+1]=I*g+Math.random()+Math.random()-1;d[o+2]=I*b+Math.random()+Math.random()-1;d[o+3]=255}}   /* triangular dither */
   x.putImageData(im,0,0)}catch(e){}return k};
+const GP=[-7,-333,368,264,-275,338,-132,208,-76,296,30,69,53,14,-86,435,387,32,-76,403,368,14,-164,-366,-326,69,-53,-486,-243,32,345,218,197,227,-7,324,215,-9,7,375,336,23,-201,-208,104,-352,197,-296,-225,-56,-72,458,-188,-28,192,125,289,-190,-312,306,220,-97,-72,-28,312,88,312,329,35,352,-234,-319,-81,-356,-39,-481,178,65,62,-79,271,-190,-67,-56,86,79,49,352,-252,19,289,324,53,-319,-58,-69,-368,106,-188,-79,-39,-463,303,315,-160,83,257,324,-127,-380,-132,236,252,-278,-220,-245,-285,-23,25,-435,-178,-88,-12,338,-58,375,280,-199,-206,-9,155,-306,160,65,-12,366,-104,56,-183,-176,-113,-227,81,-69,-62,-287,-289,46,280,88,-39,-500,90,-236,368,181,-215,-218,118,370,-266,-5,-303,-97,-132,88,-197,37,-109,42,-377,148,312,282,58,338,-303,-116,155,245,104,-46,118,-111,178,171,201,-278,-118,130,-16,-481,359,148,90,-97,-363,264,-90,-329,150,361,44,-106,345,264,-30,375,127,79,109,-74,21,375,100,366,76,-153,81,-222,336,144,-72,282,-271,42,-44,375,123,93,169,106,-25,-500,220,69,30,-269,294,-208,359,23,-35,329,-257,5,137,273,-387,116,303,65,229,-106,-137,157,-266,352,95,-60,-109,-255,-294,329,354,236,132,-361,-192,375,-100,-375,-252,-176,-67,417,-100,-14,-350,125,-322,296,-90,-343,-49,-361,-109,389,322,315,192,199,113,352,86,-296,-132,125,-331,245,-81,-42,21,-333,-76,-9,299,139,215,-269,-137,-370,109,-296,331,111,146,264,206,352,100,338,164,356,35,375,-178,380,-58,-421,67,366,-86,-315,-322,56,201,241,382,162,285,-282,-30,259,201,366,76,-32,-53,-273,25,93,350,190,271,-236,76,-236,-215,60,225,32,-30,-366,-234,-347,-257,32,67,-269,-368,236,16,79,-391,134,-95,28,234,-139,-109,157,-72,-269,-294,32,-25,-282,-248,-301,-373,93,-123,199,-280,9,-76,14,340,199,-109,199,-322,269,-30,310,160,-46,326,278,-72,-333,-201,-79,-192,-389,354,106,-336,264,-127,144,-49,319,-229,37,76,324,-220,-375,178,-46,248,46,-252,56,322,301,326,176,-118,380,-49,301,-183,88,-7,-384,299,116,-238,46,16,-287,-76,-287,-188,-153,178,231,243,-287,113,106,-58,310,-197,-352,146,74,-345,79,53,-333,-12,130,141,-204,266,88,354,125,-137,181,322,139,58,-120,-141,380,150,-264,-132,106,169,162,-58,-472,192,139,382,19,39,-426,-123,-37,-2,106,150,106,-100,278,-90,245,104,301,164,148,137,-245,206,176,-340,56,-150,-236,-21,273,-312,-106,160,287,354,176,141,-46,-197,-139,-183,-51,-243,-167,248,-130,-123,74,-95,14,150,347,-127,389,262,65,-280,324,-294,-83,-303,-56,-262,-148,336,301,164,231,-30,194,127,-227,373,153,-90,269,-49,28,7,93,-72,-370,58,-292,-21,250,-21,236,12,-421,-21,204,201,208,-377,134,-382,102,95,-28,-183,56,-294,-32,-118,-23,266,102,-146,-5,132,319,-62,486,354,204,132,370,132,-148,275,-218,-118,-352,-30,-333,-225,-269,-58,9,-81,-301,-382,185,-234,5,123,-134,-201,51,123,-97,-350,139,336,65,-192,-65,100,-120,-303,287,188,-74,-248,-153,350,51,178,153,-308,28,192,51,285,37,-299,-5,-220,-282,275,116,-308,-14,44,319,-25,389,211,-287,-197,-93,12,-458,-90,-366,229,343,197,-32,197,338,30,329,113,-343,-363,194,-86,-241,-197,-125,-197,69,95,-278,-174,-389,-164,69,238,93,109,-282,-160,171,-25,171,132,306,-49,-431,-155,-148,225,83,-16,144,100,97,7,-329,345,0,188,366,-67,-301,-86,-19,-201,-153,-206,-384,-211,-65,206,65,-197,-366,-95,-250,150,278,109,-370,303,296,-72,444,-266,-171,-155,102,150,-231,-30,227,-62,-37,-25,-389,-211,-134,206,32,-58,-375,72,-389,280,-259,150,-37,368,130,215,366,238,32,-113,102,382,231,294,343,-174,181,169,343,359,-23,174,245,266,-37,-109,-37,-169,162,345,14,188,255,146,93,-234,-157,-340,106,-150,-134,215,42,-299,-69,155,-324,-39,-324,-86,0,-350,264,188,162,183,111,95,-250,-225,-5,21,60,100,352,-109,28,-2,-440,-225,-69,-113,144,-25,-269,-109,88,234,46,-243,370,123,116,262,343,-354,162,-368,74,-275,-153,271,352,-12,-269,257,-139,113,-88,67,-19,308,130,-25,287,229,356,127,-310,58,-9,118,-273,-289,-102,340,176,275,-162,-192,-190,-183,-361,-359,83,81,-250,76,375,188,241,322,5,-160,375,76,-333,-206,370,-53,-444,-262,333,197,-19,-137,-97,-238,19,-118,255,-211,-236,280,-245,-252,-273,-137,-389,266,32,-206,-190,-225,-231,62,-162,363,213,-53,495,2,120,359,250,178,134,-312,-74,252,356,197,-46,-206,-343,322,125,-12,-398,-363,134,-252,343,-238,-255,-2,384,-220,-324,-113,-380,118,-148,104,-231,225,-23,252,93,-215,-356,-62,-9,44,-93,-72,431,-137,-37,-25,-412,-81,259,368,0,257,23,118,-190,377,218,2,-264,113,-310,109,-259,-354,111,141,292,-86,394,90,-343,-225,-42,326,259,248,-19,-127,-74,132,-273,345,-19,-391,194,25,-394,35,56,350,139,100,-407,-35,-444,-100,-352,-109,-361,238,65,-308,-42,-137,222,141,-287,299,46,-169,389,-215,-199,-21,329,141,-222,-350,278,-174,-148,-289,60,-2,139,16,-269,197,153,285,-231,266,-171,-164,120,146,310,104,-97,-72,310,-35,-403,-197,-46,72,-5,-280,352,-220,370,164,-255,350,162,-104,74,-220,-338,2,-407,299,-222,382,176,206,194,118,-236,243,79,211,79,-238,-51,-169,102,12,-375,-44,-375,-58,287,275,329,-206,-116,39,-338,299,83,146,-315,58,-93,-317,-56,-104,241,62,-347,-53,389,-146,111,-266,56,248,-259,-211,-51,238,-301,-354,185,225,-287,12,106,340,282,-285,-120,30,-139,-141,-51,-123,56,-252,-315,-331,83,-243,-5,62,-403,164,120,7,-278,25,361,132,-171,164,134,72,-287,-345,93,-174,-162,-155,153,-113,269,16,-315,243,-5,109,-417,39,338,-340,231,289,102,-62,28,90,-83,-118,116,-238,-241,-183,74,-368,176,-137,194,-53,-324,280,343,-104,-236,-113,65,262,-264,-21,301,336,315,248,-153,262,-250,-382,222,368,199,-146,-259,183,-60,-225,51,35,-120,308,-236,331,-14,169,208,-201,-227,266,-5,118,329,16,-148,-12,-282,368,42,-359,65,35,37,322,79,229,-5,-155,-250,-377,199,67,-102,-373,250,90,-208,271,315,206,-97,25,-458,-312,42,35,-287,234,-125,-90,-282,-248,356,215,-32,-211,32,368,167,160,264,-123,218,90,310,220,-120,100,-306,2,-366,-160,-125,373,28,137,-190,183,278,201,93,137,-301,312,153,44,-389,354,37,62,5,-308,60,-285,310,-21,-449,-289,343,248,9,178,356,-220,356,192,352,-7,153,160,88,-7,-454,368,-14,340,125,-30,-315,169,-56,53,-380,30,-185,-331,278,280,51,188,-282,-12,-412,243,347,123,-208,100,79,-220,-296,81,-352,53,375,-137,-83,262,9,336,46,-234,-296,90,-417,-100,259,-220,-162,271,-278,-100,-264,317,106,86,333,-289,-153,-100,222,132,-125,-238,-278,303,102,7,-394,178,194,289,-269,-35,213,271,-292,285,125,-118,167,-104,-338,238,19,238,329,39,-370,127,-375,44,46,266,-19,113,74,113,-125,-280,32,-206,-23,350,296,-299,-139,-354,204,-21,185,-183,-380,-53,-310,-225,-310,-188,-204,49,-130,183,343,132,130,-164,-139,155,157,-308,329,-206,-171,21,-407,-155,389,331,162,132,356,197,79,86,366,266,46,-127,-227,377,255,155,301,225,-301,-137,-23,-220,-19,-280,-5,-86,-259,-150,-366,-21,157,183,218,-178,-65,-308,-28,-141,-245,-248,-287,-373,120,-39,394,-368,218,183,93,-359,227,-118,-245,-350,292,127,-42,62,352,-248,-338,118,301,137,111,67,19,257,-28,-150,-116,95,-361,58,37,146,125,81,-106,-95,380,257,-296,-266,14,252,-167,7,329,197,-264,262,-153,-155,-394,-317,282,-345,213,280,-176,-123,-366,-387,208,-201,384,25,-375,-81,421,-294,-46,-132,-255,127,-255,21,343,72,343,289,60,35,-324,53,-273,62,324,95,-394,-72,472,-146,134,-215,-259,-67,-356,-220,-176,81,-14,215,338,44,366,-192,-167,-391,157,-326,319,-160,-380,229,-269,-206,-37,118,315,-90,-32,183,-32,7,343,192,65,104,319,-215,-79,-317,79,-238,-37,160,370,-146,-380,382,190,76,-407,368,227,-299,310,-95,-46,-113,181,317,56,354,-9,-350,245,25,-421,-137,-65,289,74,21,319,359,282,-53,403,72,-120,-275,-130,-285,-139,104,-208,39,-407,67,-324,-39,-278,211,-111,-137,-116,-234,-176,-382,171,109,-60,169,-37,-326,42,86,352,-257,-162,-368,162,164,-273,285,306,174,287,118,-171,174,83,-25,-468,174,-282,16,-444,-359,97,86,-42,95,-139,275,69,373,241,-16,-319,123,-287,127,287,-39,-421,-146,167,-16,380,-317,-88,326,93,-16,-366,-72,384,340,241,275,14,58,-176,-118,236,76,-83,-49,-412,7,361,164,176,-363,148,229,9,387,204,-67,-315,-16,315,-127,-51,81,-269,-90,287,44,-176,340,97,359,60,201,-83,164,-315,257,79,150,139,215,5,-234,352,215,56,-109,213,2,-315,-160,134,49,28,215,23,174,-264,-35,245,-123,-264,303,-255,150,-245,192,176,100,-333,174,370,44,-264,174,269,118,-361,44,-444,294,-245,109,88,-336,296],GL=GP.length/2;   /* Ganesh ji outline, sampled from the reference image */
 const hh=(i,k)=>{let x=Math.imul(i+1,2654435761)^Math.imul(k+7,40503);x^=x>>>15;x=Math.imul(x,2246822519);x^=x>>>13;return(x>>>0)/4294967296};
 const dr=(im,x,y,s,a)=>{if(a>.01){cx.globalAlpha=(a>1?1:a)*.78;cx.drawImage(im,x-s/2,y-s/2,s,s)}};
 
@@ -113,7 +118,8 @@ function build(){
   if(bx>0)bx*=.94;                                                    /* organic asymmetry */
   const u=Math.hypot(bx,by)/1.1;let ci=u<.3?3:u<.55?2:u<.8?1:0;if(by>.05&&u>.45)ci=4;if(hh(i,2)<.15)ci=4;   /* pale near the body, deeper toward the wing edge */
   const a0=r()*T2,rho=.1+.9*Math.sqrt(r());
-  P.push({i,bx,by,ci,gold:bd||hh(i,1)<.12?1:0,g:bx<0?0:1,a0,rho,sz:(.7+r()*1.4)*(r()<.05?2:1),phi:r()*T2,j:r()*2-1,esc:r()<.34,hx:r(),hy:r(),
+  const gi=Math.floor(i*GL/n)%GL;
+  P.push({i,bx,by,ci,gx:GP[gi*2]/1000,gy:GP[gi*2+1]/1000,gold:bd||hh(i,1)<.12?1:0,g:bx<0?0:1,a0,rho,sz:(.7+r()*1.4)*(r()<.05?2:1),phi:r()*T2,j:r()*2-1,esc:r()<.34,hx:r(),hy:r(),
    x:SX+rho*R0*Math.cos(a0),y:CY+rho*R0*Math.sin(a0)*.9,vx:0,vy:0,act:99,kick:0});
  }
  const sp={x:SX,y:CY,sx:SX,sy:CY,act:.45};NO=[sp];E=[];
@@ -151,6 +157,7 @@ function frame(ms){
  const T=ms/1000,dt=Math.min(.033,T-last||.016);last=T;
  const run=ui!=='intro',t=run?T-t0:-1,fade=cl(T/1.4);
  const rp=sm((t-19)/1.6),rcy=mix(CY,H*.26,rp),RR=mix(S*.2,S*.14,rp);
+ const wg=GT?sm((T-GT)/2.8):0,sc=ui==='invite'?INV.scrollTop:0,GS=Math.min(W*.56,H*.34),GY=H*.25;
  const ps=.65+.4*Math.sin(T*.55),ta=.5+.08*Math.sin(T*.4),K={cp:Math.cos(ps),sp:Math.sin(ps),ct:Math.cos(ta),st:Math.sin(ta)};
  const wj=sm((t-4)/1.6),wb=sm((t-9.6)/3.4),wr=sm((t-14.1)/3.6),wd=sm((t-14.2)/2.6),fold=1-.93*sm((t-14)/1.3),flap=t<14?.9+.1*Math.cos(T*2.4):1,wc=sm((t-3.4)/1.6),rw=t*S*.9;
  hov=mix(hov,ui==='intro'&&Math.hypot(mx-SX,my-CY)<(W<700?90:70)?1:0,.15);
@@ -163,7 +170,7 @@ function frame(ms){
    cx.strokeStyle=`rgba(255,222,150,${a})`;cx.beginPath();cx.moveTo(e.a.x,e.a.y);cx.lineTo(e.a.x+(e.b.x-e.a.x)*q,e.a.y+(e.b.y-e.a.y)*q);cx.stroke()}}
  /* shockwaves */
  if(t>0&&t<2.6)for(const[dl,sp,wd_]of[[0,1,3],[.18,.8,1.5],[.4,.6,1]]){const q=t-dl;if(q>0){cx.globalAlpha=Math.max(0,1-q/1.6)*.8;cx.strokeStyle='#ffe2a0';cx.lineWidth=wd_;cx.beginPath();cx.arc(SX,CY,q*S*.9*sp,0,T2);cx.stroke()}}
- if(wr>0)dr(sC,SX,rcy,RR*6,.16*wr);
+ if(wr>0)dr(sC,SX,rcy,RR*6,.16*wr*(1-wg));if(wg>0)dr(sC,SX,GY-sc,GS*1.7,.12*wg);
  if(wr<1){const hz=sm((t-10.5)/3)*(1-wr);if(hz>0){cx.globalAlpha=hz;const hw=HB.width/D,hg=HB.height/D;cx.drawImage(HB,SX-S*.65,CY-hg*.53,hw,hg);cx.drawImage(HP,SX-S*.35,CY-hg*.53,hw,hg)}}
 
  for(const p of P){
@@ -172,7 +179,8 @@ function frame(ms){
   if(wb>0){const B=S*.3;x=mix(x,SX+p.bx*B*flap*fold*(1+.05*Math.sin(T*2.4-p.by*4)),wb);y=mix(y,CY+p.by*B*(1+.03*Math.sin(T*2.4)),wb)}
   if(t>14){
    if(p.esc){x=mix(x,p.hx*W+16*Math.sin(T*.3+p.i),wd);y=mix(y,p.hy*H+16*Math.cos(T*.27+p.i*1.3),wd);k=mix(8,2.2,wd)}
-   else{const q=ringPt(p,K),pr=1/(1-q[2]*.16);x=mix(x,SX+q[0]*RR*pr,wr);y=mix(y,rcy+q[1]*RR*pr,wr);z=q[2]*wr;k=mix(8,11,wr)}}
+   else{const q=ringPt(p,K),pr=1/(1-q[2]*.16);x=mix(x,SX+q[0]*RR*pr,wr);y=mix(y,rcy+q[1]*RR*pr,wr);z=q[2]*wr*(1-wg);k=mix(8,11,wr)}}
+  if(wg>0){x=mix(x,SX+p.gx*GS,wg);y=mix(y,GY-sc+p.gy*GS+Math.sin(T*1.3+p.i)*1.5,wg);k=mix(k,12,wg)}
   const nz=S*.08*(1-.85*wr),c=1.5*Math.sqrt(k);
   if(t>0&&t<2&&!p.kick){const d=Math.hypot(p.x-SX,p.y-CY);if(d<rw){p.kick=1;p.vx+=(p.x-SX)/(d||1)*S*.45;p.vy+=(p.y-CY)/(d||1)*S*.45}}
   const dx=p.x-mx,dy=p.y-my,d2=dx*dx+dy*dy,rad=S*.16;
@@ -180,10 +188,11 @@ function frame(ms){
   p.vx+=((x-p.x)*k-p.vx*c+Math.sin(T*1.7+p.i*2.3)*nz)*dt;p.vy+=((y-p.y)*k-p.vy*c+Math.cos(T*1.3+p.i*1.9)*nz)*dt;
   p.x+=p.vx*dt;p.y+=p.vy*dt;
   const L=t>p.act?Math.exp(-(t-p.act)*1.4):0;let al=(t>p.act?.9:.5)*fade,s=p.sz*7+L*26;
-  if(t>14){if(p.esc)al*=1-.6*sm((t-14.5)/3);else{const dp=cl((z+1.4)/2.8);al*=.5+.5*dp;s*=.9+.5*wr*dp;
-   const dg=(((p.phi-T*1.3-p.g*PI+PI)%T2)+T2)%T2-PI;gl=Math.exp(-dg*dg/.12)*wr;al+=gl*.5;s+=gl*16}}
+  if(t>14){if(p.esc)al*=1-.6*sm((t-14.5)/3)*(1-wg);else{const dp=cl((z+1.4)/2.8);al*=.5+.5*dp;s*=.9+.5*wr*dp;
+   const dg=(((p.phi-T*1.3-p.g*PI+PI)%T2)+T2)%T2-PI;gl=Math.exp(-dg*dg/.12)*wr*(1-wg);al+=gl*.5;s+=gl*16}}
+  if(wg>0){const dd=p.gy-(((T*.3)%1.8)-.9),g2=Math.exp(-dd*dd/.012)*wg;al+=g2*.45;s+=g2*12}   /* golden light sweeping down Ganesh ji */
   al+=L*.4;
-  let wk=p.gold?0:p.esc?wc*(1-.3*wd):wc*(1-.8*wr);wk=Math.min(wk,.85);
+  let wk=p.gold?0:p.esc?wc*(1-.3*wd):wc*(1-.8*wr);wk=Math.min(wk,.85)*(1-wg);
   const sx=cl(Math.hypot(p.vx,p.vy)/(S*.3))*(1-wr);
   if(sx>.04)for(let q=1;q<3;q++)dr(wk>.4?(p.g?PK:BL)[p.ci]:(wc>.5?(p.g?sB:sW):sC),p.x-p.vx*dt*3*q,p.y-p.vy*dt*3*q,s,al*.4*sx/q);
   dr(wc>.5?(p.g?sB:sW):sC,p.x,p.y,s,al*(1-wk));if(wk>0)dr((p.g?PK:BL)[p.ci],p.x,p.y,s*1.1,al*wk*1.1);
@@ -205,6 +214,7 @@ function frame(ms){
   if(ci!==capI){capI=ci;setCap(ci<0?'':CAP[ci][1])}
  }
  $('#rev').classList.toggle('on',ui==='anim'&&t>19.4);
+ if(ui==='anim'&&t>19.4){if(!revAt)revAt=T;else if(T-revAt>11.9)inv()}   /* button fully shown ~1.9s after reveal + 10s */
 }
 
 /* ---- audio: original synthesized piano + strings (no files needed) ---- */
@@ -229,9 +239,9 @@ function score(){if(!AC)return;try{SOFF=ui==='anim'?Math.max(0,performance.now()
  M(4,0,78,7);M(5,0,81,5);M(5,2,79,4);M(6,0,78,5);M(6,2,73,4);M(7,0,71,3.5);M(7,1,73,3.5);M(7,2,74,5);M(8,0,78,12)}catch(e){}}
 
 /* ---- controls ---- */
-function start(){if(ui!=='intro')return;setUI('anim');t0=performance.now()/1000;capI=-2;$('#intro').classList.add('off');audio();Promise.race([SP||Promise.resolve(),new Promise(r=>setTimeout(r,3000))]).then(score);sk(SX,CY,70,S*.5,0)}
-function inv(){const n=performance.now()/1000;if(n-t0<22)t0=n-22;setUI('invite');$('#inv').classList.add('on');$('#intro').classList.add('off');$('#ch').textContent='';cv.style.opacity=.85}
-function replay(){if(AC){try{AC.close()}catch(e){}AC=null}setUI('intro');$('#inv').classList.remove('on');$('#intro').classList.remove('off');cv.style.opacity=1;SK=[];capI=-2;chI='';$('#ch').textContent='';setCap('');build()}
+function start(){if(ui!=='intro')return;setUI('anim');t0=performance.now()/1000;revAt=0;capI=-2;$('#intro').classList.add('off');audio();Promise.race([SP||Promise.resolve(),new Promise(r=>setTimeout(r,3000))]).then(score);sk(SX,CY,70,S*.5,0)}
+function inv(){if(ui==='invite')return;const n=performance.now()/1000;GT=n;INV.scrollTop=0;if(n-t0<22)t0=n-22;setUI('invite');$('#inv').classList.add('on');$('#intro').classList.add('off');$('#ch').textContent='';cv.style.opacity=.85}
+function replay(){GT=0;revAt=0;INV.scrollTop=0;if(AC){try{AC.close()}catch(e){}AC=null}setUI('intro');$('#inv').classList.remove('on');$('#intro').classList.remove('off');cv.style.opacity=1;SK=[];capI=-2;chI='';$('#ch').textContent='';setCap('');build()}
 const muLbl=()=>$('#mu').textContent=mute?'SOUND OFF':'SOUND ON';muLbl();
 $('#mu').onclick=()=>{mute^=1;try{sessionStorage.setItem('mu',mute)}catch(e){}if(MG)MG.gain.value=mute?0:.75;muLbl()};
 $('#sk').onclick=inv;$('#go').onclick=inv;$('#rp').onclick=replay;
