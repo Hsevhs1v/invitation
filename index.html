@@ -95,7 +95,7 @@ $('#vn').textContent=CFG.venue;$('#ad').textContent=CFG.addr;$('#mp').href=CFG.m
 const cv=$('#c'),cx=cv.getContext('2d'),PI=Math.PI,T2=PI*2;
 const cl=(v,a=0,b=1)=>v<a?a:v>b?b:v,sm=v=>(v=cl(v))*v*(3-2*v),mix=(a,b,k)=>a+(b-a)*k;
 const rng=a=>()=>{a|=0;a=a+0x6D2B79F5|0;let t=Math.imul(a^a>>>15,1|a);t=t+Math.imul(t^t>>>7,61|t)^t;return((t^t>>>14)>>>0)/4294967296};
-let W,H,D,S,SX,CY,P=[],NO=[],E=[],SK=[],mx=-1e3,my=-1e3,ui='intro',t0=0,last=0,capI=-2,ct,chI='',mute=0,AC,MG,PB,SP,SOFF=0,SM={},GT=0,revAt=0,introAt=0,aud=0,hov=0,acc=0;
+let W,H,D,S,SX,CY,P=[],NO=[],E=[],SK=[],mx=-1e3,my=-1e3,ui='intro',t0=0,last=0,capI=-2,ct,chI='',mute=0,AC,MG,PB,SP,SOFF=0,SM={},GT=0,revAt=0,introAt=0,aud=0,canAuto=0,hov=0,acc=0;
 try{mute=+sessionStorage.getItem('mu')||0}catch(e){}
 
 /* glow sprites */
@@ -210,7 +210,7 @@ function frame(ms){
  if(ui==='intro'){   /* inviting ripples + a ring that fills over 3s, then it begins by itself */
   cx.lineCap='round';
   for(let q=0;q<2;q++){const f=(T*.6+q*.5)%1;cx.globalAlpha=(1-f)*.32*fade;cx.strokeStyle='#f0d796';cx.lineWidth=1.2;cx.beginPath();cx.arc(SX,CY,26+f*70,0,T2);cx.stroke()}
-  if(introAt){const pr=cl((T-introAt-.8)/3);if(pr>0){const R=W<700?46:42;cx.globalAlpha=.22*fade;cx.strokeStyle='#ffe3a0';cx.lineWidth=1.5;cx.beginPath();cx.arc(SX,CY,R,0,T2);cx.stroke();
+  if(introAt&&canAuto){const pr=cl((T-introAt-.8)/3);if(pr>0){const R=W<700?46:42;cx.globalAlpha=.22*fade;cx.strokeStyle='#ffe3a0';cx.lineWidth=1.5;cx.beginPath();cx.arc(SX,CY,R,0,T2);cx.stroke();
    cx.globalAlpha=.95;cx.lineWidth=2.5;cx.beginPath();cx.arc(SX,CY,R,-PI/2,-PI/2+pr*T2);cx.stroke()}}}
  const sa=ui==='intro'?1:1-sm((t-1.6)/1.2);
  if(sa>0){const br=1+.12*Math.sin(T*2.2),s=(34+hov*26)*br;dr(sC,SX,CY,s*2.4,.5*sa*fade);dr(sB,SX,CY,s,sa*fade)}
@@ -227,10 +227,10 @@ function frame(ms){
   let ci=-1;for(let j=0;j<CAP.length;j++)if(t>=CAP[j][0])ci=j;
   if(ci!==capI){capI=ci;setCap(ci<0?'':CAP[ci][1])}
  }
- if(ui==='intro'){if(!introAt)introAt=T;else if(T-introAt>3.8)start()}   /* 0.8s settle + 3s countdown */
+ if(ui==='intro'){if(!introAt)introAt=T;else if(canAuto&&T-introAt>3.8)start()}   /* 0.8s settle + 3s countdown */
  $('#hint').style.opacity=ui==='anim'&&AC&&AC.state!=='running'&&!mute?.8:0;
  $('#rev').classList.toggle('on',ui==='anim'&&t>19.4);
- if(ui==='anim'&&t>19.4){if(!revAt)revAt=T;else if(T-revAt>4.9)inv()}   /* button fully shown ~1.9s after reveal + 5s */
+ if(ui==='anim'&&t>19.4){if(!revAt)revAt=T;else if(T-revAt>4.9)inv()}   /* button fully shown ~1.9s after reveal + 3s */
 }
 
 /* ---- audio: original synthesized piano + strings (no files needed) ---- */
@@ -262,12 +262,13 @@ function inv(){if(ui==='invite')return;const n=performance.now()/1000;GT=n;INV.s
 function replay(){GT=0;revAt=0;introAt=0;aud=0;INV.scrollTop=0;if(AC){try{AC.close()}catch(e){}AC=null}setUI('intro');$('#inv').classList.remove('on');$('#intro').classList.remove('off');cv.style.opacity=1;SK=[];capI=-2;chI='';$('#ch').textContent='';setCap('');build()}
 const muLbl=()=>$('#mu').textContent=mute?'SOUND OFF':'SOUND ON';muLbl();
 $('#mu').onclick=()=>{mute^=1;try{sessionStorage.setItem('mu',mute)}catch(e){}if(MG)MG.gain.value=mute?0:.75;muLbl()};
-$('#spark').onclick=start;$('#sk').onclick=inv;$('#go').onclick=inv;$('#rp').onclick=replay;
+$('#spark').onclick=start;$('#sk').onclick=()=>{const fi=ui==='intro';inv();if(fi){audio();playScore()}};$('#go').onclick=inv;$('#rp').onclick=replay;
 ['pointerup','touchend','keydown','click'].forEach(e=>addEventListener(e,tryAudio,{passive:true}));
 addEventListener('pointermove',e=>{mx=e.clientX;my=e.clientY});addEventListener('pointerleave',()=>{mx=my=-1e3});
 cv.addEventListener('click',e=>{if(ui==='intro'&&Math.hypot(e.clientX-SX,e.clientY-CY)<(W<700?100:80))start()});
 addEventListener('keydown',e=>{if((e.key==='Enter'||e.key===' ')&&ui==='intro'&&document.activeElement.tagName!=='BUTTON'){e.preventDefault();start()}});
 addEventListener('resize',()=>{if(innerWidth!==W||Math.abs(innerHeight-H)>150)build()});
+try{const pc=new(window.AudioContext||window.webkitAudioContext)();setTimeout(()=>{canAuto=pc.state==='running'?1:0;try{pc.close()}catch(e){}},300)}catch(e){}   /* can this browser play sound without a tap? */
 loadSamples();build();requestAnimationFrame(frame);
 })();
 </script></body></html>
